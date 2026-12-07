@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- SEO и метаданные для публикации сайта -->
+    <title>Neon Infinity Clicker — Космический кликер до 1000 Престижа</title>
+    <meta name="description" content="Бесплатный браузерный кликер с бесконечной прокачкой, 1000 уровнями престижа, комбо-множителями и оффлайн-прогрессом. Играй на ПК и телефоне без установки!">
+    <meta name="keywords" content="кликер, онлайн игра, neon infinity clicker, престиж кликер, idle игра, браузерная игра">
+    <meta name="theme-color" content="#0b0d17">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph для красивых превью в Telegram, ВК, Discord -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Neon Infinity Clicker — Прокачайся до 1000 Престижа!">
+    <meta property="og:description" content="Набери 1 миллион для первого престижа, 1 миллиард для второго и дойди до бесконечности. Работает на всех устройствах!">
+    <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230b0d17'/%3E%3Ccircle cx='600' cy='315' r='180' fill='%2300f2fe' opacity='0.2'/%3E%3Ccircle cx='600' cy='315' r='120' fill='%2300f2fe'/%3E%3Ctext x='600' y='330' font-family='sans-serif' font-size='44' font-weight='bold' fill='%230b0d17' text-anchor='middle'%3E%D0%9A%D0%9B%D0%98%D0%9A%3C/text%3E%3C/svg%3E">
+
+    <!-- Настройки PWA (установка сайта как приложения на экран телефона) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Neon Clicker">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300f2fe'/%3E%3Cstop offset='100%25' stop-color='%23b537f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpath d='M35 12L18 35h13l-2 17 17-23H33z' fill='%230b0d17'/%3E%3C/svg%3E">
+
+    <style>
+        :root {
+            --bg-color: #0b0d17;
+            --panel-bg: #15192b;
+            --accent: #00f2fe;
+            --accent-2: #4facfe;
+            --gold: #ffd700;
+            --purple: #b537f2;
+            --danger: #ff4757;
+            --success: #2ed573;
+            --text: #ffffff;
+            --text-muted: #8b9bb4;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            background-color: var(--bg-color);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        header {
+            background: var(--panel-bg);
+            padding: calc(10px + var(--safe-top)) clamp(12px, 3vw, 25px) 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #232946;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            z-index: 20;
+            flex-shrink: 0;
+        }
+
+        .stat-box {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .stat-label {
+            font-size: clamp(10px, 1.8vw, 12px);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            white-space: nowrap;
+        }
+
+        .stat-value {
+            font-size: clamp(18px, 3.5vw, 26px);
+            font-weight: 800;
+            color: var(--accent);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sub-stats {
+            font-size: clamp(12px, 2.2vw, 16px);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            background: #232946;
+            border: 1px solid #3a4270;
+            color: var(--text);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .icon-btn:active {
+            transform: scale(0.92);
+        }
+
+        .prestige-badge {
+            background: linear-gradient(135deg, var(--purple), #6c5ce7);
+            padding: 6px 12px;
+            border-radius: 12px;
+            text-align: right;
+            box-shadow: 0 0 15px rgba(181, 55, 242, 0.4);
+        }
+
+        .prestige-badge-top {
+            font-size: clamp(10px, 1.8vw, 12px);
+            opacity: 0.95;
+        }
+
+        .prestige-badge-bot {
+            font-size: clamp(13px, 2.4vw, 16px);
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        main {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .click-zone {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at center, #1a2138 0%, var(--bg-color) 75%);
+            padding: 15px;
+            overflow-y: auto;
+            touch-action: none;
+        }
+
+        #main-btn {
+            width: clamp(160px, 28vmin, 240px);
+            height: clamp(160px, 28vmin, 240px);
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.5), inset 0 0 20px rgba(255,255,255,0.6);
+            cursor: pointer;
+            transition: transform 0.06s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #0b0d17;
+            font-weight: 900;
+            font-size: clamp(22px, 4vmin, 28px);
+            position: relative;
+            z-index: 2;
+            touch-action: none;
+        }
+
+        @media (hover: hover) {
+            #main-btn:hover {
+                box-shadow: 0 0 60px rgba(0, 242, 254, 0.8), inset 0 0 25px rgba(255,255,255,0.8);
+            }
+        }
+
+        #main-btn.pressed, #main-btn:active {
+            transform: scale(0.91);
+        }
+
+        #main-btn.frenzy-active {
+            background: linear-gradient(135deg, #ff9f43, #ee5253);
+            box-shadow: 0 0 70px rgba(238, 82, 83, 0.9);
+            animation: pulse 0.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .touch-hint {
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+
+        .combo-container {
+            width: min(280px, 85%);
+            margin-top: clamp(14px, 2.5vh, 28px);
+            text-align: center;
+        }
+
+        .combo-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: #232946;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        #combo-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), #ff4757);
+            transition: width 0.1s linear;
+        }
+
+        .prestige-panel {
+            margin-top: clamp(14px, 2.5vh, 26px);
+            background: rgba(21, 25, 43, 0.92);
+            border: 1px solid var(--purple);
+            border-radius: 16px;
+            padding: 12px 16px;
+            width: min(400px, 94%);
+            text-align: center;
+        }
+
+        .progress-bg {
+            width: 100%;
+            height: 12px;
+            background: #0b0d17;
+            border-radius: 7px;
+            overflow: hidden;
+            margin: 8px 0;
+            border: 1px solid #2f365f;
+        }
+
+        #prestige-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--purple), #ff6b81);
+            transition: width 0.2s;
+        }
+
+        #prestige-btn {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--purple), #8e44ad);
+            color: white;
+            font-weight: bold;
+            font-size: clamp(13px, 2.5vw, 15px);
+            cursor: pointer;
+            opacity: 0.4;
+            pointer-events: none;
+            transition: 0.2s;
+        }
+
+        #prestige-btn.ready {
+            opacity: 1;
+            pointer-events: auto;
+            box-shadow: 0 0 20px rgba(181, 55, 242, 0.7);
+        }
+
+        #prestige-btn.ready:active {
+            transform: scale(0.97);
+        }
+
+        .shop-zone {
+            width: clamp(340px, 38vw, 480px);
+            background: var(--panel-bg);
+            border-left: 2px solid #232946;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .shop-header {
+            padding: 12px 16px;
+            background: #101423;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #232946;
+            flex-shrink: 0;
+        }
+
+        .buy-multipliers {
+            display: flex;
+            gap: 6px;
+        }
+
+        .buy-multipliers button {
+            background: #232946;
+            color: var(--text);
+            border: 1px solid #3a4270;
+            min-width: 44px;
+            min-height: 36px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .buy-multipliers button.active {
+            background: var(--accent);
+            color: #0b0d17;
+            border-color: var(--accent);
+        }
+
+        .upgrades-list {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overscroll-behavior: contain;
+        }
+
+        .upgrade-card {
+            background: #1c223b;
+            border: 1px solid #2b3359;
+            border-radius: 12px;
+            padding: 12px 14px;
+            min-height: 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.15s, border-color 0.15s;
+        }
+
+        @media (hover: hover) {
+            .upgrade-card:hover:not(.disabled) {
+                border-color: var(--accent);
+                background: #222947;
+                transform: translateX(-3px);
+            }
+        }
+
+        .upgrade-card:active:not(.disabled) {
+            transform: scale(0.98);
+            border-color: var(--accent);
+            background: #252d4d;
+        }
+
+        .upgrade-card.disabled {
+            opacity: 0.48;
+            cursor: not-allowed;
+        }
+
+        .upg-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .upg-info h4 {
+            margin: 0 0 4px 0;
+            font-size: clamp(14px, 2.2vw, 16px);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .upg-lvl {
+            background: #0b0d17;
+            color: var(--accent);
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        .upg-desc {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .upg-cost {
+            background: #0b0d17;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            color: var(--gold);
+            text-align: right;
+            min-width: 92px;
+            flex-shrink: 0;
+        }
+
+        .mobile-nav {
+            display: none;
+            background: #101423;
+            border-top: 2px solid #232946;
+            padding: 8px 12px calc(8px + var(--safe-bottom));
+            gap: 10px;
+            flex-shrink: 0;
+            z-index: 30;
+        }
+
+        .mobile-nav button {
+            flex: 1;
+            min-height: 46px;
+            border: 1px solid #2b3359;
+            border-radius: 12px;
+            background: #1c223b;
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .mobile-nav button.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #0b0d17;
+            border-color: transparent;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.35);
+        }
+
+        .shop-badge {
+            background: var(--gold);
+            color: #0b0d17;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .shop-badge.visible {
+            display: inline-block;
+        }
+
+        .floating-text {
+            position: fixed;
+            pointer-events: none;
+            font-weight: 900;
+            font-size: clamp(18px, 3vw, 22px);
+            animation: floatUp 0.85s ease-out forwards;
+            z-index: 100;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.85);
+            will-change: transform, opacity;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            100% { opacity: 0; transform: translate3d(0, -85px, 0) scale(1.25); }
+        }
+
+        .golden-orb {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff, var(--gold), #e67e22);
+            box-shadow: 0 0 30px var(--gold);
+            cursor: pointer;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            animation: orbBounce 1.4s infinite alternate;
+            touch-action: manipulation;
+        }
+
+        @keyframes orbBounce {
+            from { transform: scale(0.92); }
+            to { transform: scale(1.15); }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 999;
+        }
+
+        .modal {
+            background: var(--panel-bg);
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 22px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.3);
+            max-height: 90dvh;
+            overflow-y: auto;
+        }
+
+        .modal-btn {
+            margin-top: 12px;
+            min-height: 44px;
+            padding: 10px 18px;
+            background: var(--accent);
+            color: #0b0d17;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .modal-btn.secondary {
+            background: #232946;
+            color: var(--text);
+            border: 1px solid #3a4270;
+        }
+
+        .modal-btn.danger {
+            background: rgba(255, 71, 87, 0.15);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .save-textarea {
+            width: 100%;
+            height: 75px;
+            background: #0b0d17;
+            border: 1px solid #3a4270;
+            border-radius: 8px;
+            color: var(--accent);
+            padding: 8px;
+            font-family: monospace;
+            font-size: 11px;
+            resize: none;
+            margin-top: 10px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .toast {
+            position: fixed;
+            top: calc(70px + var(--safe-top));
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success);
+            color: #0b0d17;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            z-index: 1200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 820px) {
+            .mobile-nav {
+                display: flex;
+            }
+
+            .click-zone, .shop-zone {
+                width: 100%;
+                border-left: none;
+                display: none;
+            }
+
+            .click-zone.mobile-active {
+                display: flex;
+            }
+
+            .shop-zone.mobile-active {
+                display: flex;
+            }
+        }
+
+        @media (max-height: 520px) {
+            header {
+                padding-top: 6px;
+                padding-bottom: 6px;
+            }
+            #main-btn {
+                width: 125px;
+                height: 125px;
+                font-size: 20px;
+            }
+            .combo-container, .prestige-panel {
+                margin-top: 8px;
+                padding: 8px 12px;
+            }
+            .touch-hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="toast" id="toast">Скопировано!</div>
+
+<header>
+    <div class="stat-box">
+        <span class="stat-label">Баланс</span>
+        <span class="stat-value" id="ui-money">0</span>
+    </div>
+    <div class="stat-box">
+        <span class="stat-label">Клик / Сек</span>
+        <span class="sub-stats">
+            <span id="ui-cpc" style="color: var(--accent);">1</span> / 
+            <span id="ui-cps" style="color: var(--gold);">0</span>
+        </span>
+    </div>
+    <div class="header-right">
+        <button type="button" class="icon-btn" title="Поделиться игрой" onclick="shareGame()">📤</button>
+        <button type="button" class="icon-btn" title="Настройки и сохранения" onclick="openSettingsModal()">⚙️</button>
+        <div class="prestige-badge">
+            <div class="prestige-badge-top">ПРЕСТИЖ <span id="ui-prestige">0</span>/1000</div>
+            <div class="prestige-badge-bot">Буст: <span id="ui-mult">x1.00</span></div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="click-zone mobile-active" id="click-zone">
+        <button id="main-btn" type="button">
+            <span>КЛИК</span>
+            <span style="font-size: clamp(11px, 2vmin, 14px); font-weight: 700; opacity: 0.85; margin-top: 4px;" id="btn-subtext">+1</span>
+        </button>
+        <div class="touch-hint">Мультитач • Пробел • Автосохранение</div>
+
+        <div class="combo-container">
+            <div style="font-size: 13px; font-weight: bold; color: var(--gold);">
+                🔥 КОМБО-МНОЖИТЕЛЬ: <span id="ui-combo">x1.0</span>
+            </div>
+            <div class="combo-bar-bg">
+                <div id="combo-bar"></div>
+            </div>
+        </div>
+
+        <div class="prestige-panel">
+            <div style="font-size: 13px; font-weight: bold;">
+                Цель до Престижа #<span id="ui-next-prestige">1</span>: <span id="ui-prestige-req" style="color: var(--accent);">1.00 M</span>
+            </div>
+            <div class="progress-bg">
+                <div id="prestige-progress"></div>
+            </div>
+            <button id="prestige-btn" type="button" onclick="doPrestige()">
+                СБРОСИТЬ И ПОЛУЧИТЬ ПРЕСТИЖ
+            </button>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">
+                Следующий буст: <span id="ui-next-mult" style="color: var(--gold);">x10.00</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="shop-zone" id="shop-zone">
+        <div class="shop-header">
+            <span style="font-weight: 800; font-size: 16px;">⚡ УЛУЧШЕНИЯ (∞)</span>
+            <div class="buy-multipliers">
+                <button type="button" class="active" onclick="setBuyAmount(1, this)">x1</button>
+                <button type="button" onclick="setBuyAmount(10, this)">x10</button>
+                <button type="button" onclick="setBuyAmount(100, this)">x100</button>
+            </div>
+        </div>
+        <div class="upgrades-list" id="upgrades-container"></div>
+    </section>
+</main>
+
+<nav class="mobile-nav">
+    <button type="button" id="tab-click" class="active" onclick="switchMobileTab('click')">
+        ⚡ Кликер
+    </button>
+    <button type="button" id="tab-shop" onclick="switchMobileTab('shop')">
+        🛒 Магазин <span class="shop-badge" id="shop-badge">!</span>
+    </button>
+</nav>
+
+<div class="modal-overlay" id="offline-modal">
+    <div class="modal">
+        <h2 style="margin-top: 0; color: var(--accent);">С возвращением! 💤</h2>
+        <p style="color: var(--text-muted); font-size: 14px; line-height: 1.4;">
+            Пока вас не было (<span id="offline-time">0 сек</span>), авто-кликеры работали в экономном режиме (<b>40%</b> от обычной скорости, штраф -60%).
+        </p>
+        <div style="font-size: 26px; font-weight: 900; color: var(--gold); margin: 15px 0;">
+            +<span id="offline-earned">0</span>
+        </div>
+        <button type="button" class="modal-btn" onclick="closeOfflineModal()">Забрать энергию</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="settings-modal">
+    <div class="modal">
+        <h3 style="margin-top: 0; color: var(--accent);">⚙️ Настройки и Сохранение</h3>
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+            Всего кликов за всё время: <b id="stat-total-clicks" style="color: #fff;">0</b>
+        </p>
+
+        <button type="button" class="modal-btn secondary" id="sound-toggle-btn" onclick="toggleSound()">
+            🔊 Звуковые эффекты: ВКЛ
+        </button>
+
+        <div style="margin-top: 16px; text-align: left;">
+            <span style="font-size: 12px; color: var(--text-muted);">Код сохранения (для переноса на другое устройство):</span>
+            <textarea id="save-code-box" class="save-textarea" placeholder="Нажмите «Экспорт», чтобы получить код, или вставьте свой код и нажмите «Импорт»..."></textarea>
+        </div>
+
+        <div style="display: flex; gap: 8px;">
+            <button type="button" class="modal-btn secondary" onclick="exportSave()">📋 Экспорт</button>
+            <button type="button" class="modal-btn" onclick="importSave()">📥 Импорт</button>
+        </div>
+
+        <button type="button" class="modal-btn danger" onclick="resetFullSave()">🗑 Сбросить весь прогресс</button>
+        <button type="button" class="modal-btn secondary" onclick="closeSettingsModal()">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    (function initManifest() {
+        const manifest = {
+            name: "Neon Infinity Clicker",
+            short_name: "Neon Clicker",
+            start_url: ".",
+            display: "standalone",
+            background_color: "#0b0d17",
+            theme_color: "#0b0d17",
+            icons: [{
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230b0d17'/%3E%3Ccircle cx='96' cy='96' r='70' fill='%2300f2fe'/%3E%3Cpath d='M104 42L56 105h36l-6 45 48-63H98z' fill='%230b0d17'/%3E%3C/svg%3E",
+                sizes: "192x192",
+                type: "image/svg+xml"
+            }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+    })();
+
+    let audioCtx = null;
+    function playTone(freq, type = 'sine', duration = 0.06, vol = 0.08) {
+        if (!state.soundEnabled) return;
+        try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(freq * 0.6, audioCtx.currentTime + duration);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+    }
+
+    const SUFFIXES = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd", "Td", "Qad", "Qid"];
+    function formatNumber(num) {
+        if (!isFinite(num)) return "∞";
+        if (num < 1000) return Math.floor(num).toString();
+        const tier = Math.floor(Math.log10(num) / 3);
+        if (tier < SUFFIXES.length) {
+            const scale = Math.pow(10, tier * 3);
+            return (num / scale).toFixed(2) + " " + SUFFIXES[tier];
+        }
+        return num.toExponential(2).replace("+", "");
+    }
+
+    const UPGRADES_DATA = [
+        { id: 'u1', name: 'Усиленный палец', type: 'click', baseCost: 15, costMult: 1.15, basePower: 1, desc: '+1 к базовому клику' },
+        { id: 'u2', name: 'Авто-скрипт v1.0', type: 'cps', baseCost: 50, costMult: 1.16, basePower: 2, desc: '+2 энергии в секунду' },
+        { id: 'u3', name: 'Механический свитч', type: 'click', baseCost: 300, costMult: 1.17, basePower: 15, desc: '+15 к базовому клику' },
+        { id: 'u4', name: 'Майнинг-ферма', type: 'cps', baseCost: 1200, costMult: 1.18, basePower: 65, desc: '+65 энергии в секунду' },
+        { id: 'u5', name: 'Квантовый курсор', type: 'click', baseCost: 10000, costMult: 1.19, basePower: 450, desc: '+450 к базовому клику' },
+        { id: 'u6', name: 'Нейросеть-кликер', type: 'cps', baseCost: 55000, costMult: 1.20, basePower: 2200, desc: '+2.20K энергии в секунду' },
+        { id: 'u7', name: 'Синхротрон кликов', type: 'mult', baseCost: 250000, costMult: 1.45, basePower: 0.15, desc: '+15% ко всему доходу за уровень' },
+        { id: 'u8', name: 'Шанс крит. удара', type: 'critChance', baseCost: 5000, costMult: 1.35, basePower: 1, desc: '+1% шанс на крит x10 при клике' },
+        { id: 'u9', name: 'Дайсон-сфера', type: 'cps', baseCost: 2000000, costMult: 1.22, basePower: 85000, desc: '+85.00K энергии в секунду' },
+        { id: 'u10', name: 'Искривление времени', type: 'click', baseCost: 15000000, costMult: 1.23, basePower: 600000, desc: '+600.00K к базовому клику' }
+    ];
+
+    let state = {
+        money: 0,
+        prestige: 0,
+        totalClicks: 0,
+        soundEnabled: true,
+        upgrades: {},
+        lastSaveTime: Date.now()
+    };
+
+    UPGRADES_DATA.forEach(u => state.upgrades[u.id] = 0);
+
+    let buyAmount = 1;
+    let comboEnergy = 0;
+    let frenzyTimer = 0;
+    let activePointers = new Set();
+
+    function getPrestigeRequirement(p) {
+        if (p === 0) return 1e6;
+        if (p === 1) return 1e9;
+        return 1e9 * Math.pow(150, p - 1);
+    }
+
+    function getPrestigeMultiplier(p) {
+        if (p === 0) return 1;
+        return Math.pow(10, p * 0.305) * (1 + p * 5);
+    }
+
+    function getUpgradeCost(upg, count) {
+        const currentLvl = state.upgrades[upg.id];
+        const r = upg.costMult;
+        const firstCost = upg.baseCost * Math.pow(r, currentLvl);
+        return Math.floor(firstCost * (Math.pow(r, count) - 1) / (r - 1));
+    }
+
+    function getGlobalUpgradeMult() {
+        const lvl = state.upgrades['u7'] || 0;
+        return 1 + (lvl * 0.15);
+    }
+
+    function getClickPower() {
+        let base = 1;
+        UPGRADES_DATA.forEach(u => {
+            if (u.type === 'click') {
+                base += u.basePower * (state.upgrades[u.id] || 0);
+            }
+        });
+        const comboMult = 1 + (comboEnergy / 100) * 2;
+        const frenzyMult = frenzyTimer > 0 ? 7 : 1;
+        return base * getPrestigeMultiplier(state.prestige) * getGlobalUpgradeMult() * comboMult * frenzyMult;
+    }
+
+    function getCPS() {
+        let base = 0;
+        UPGRADES_DATA.forEach(u => {
+            if (u.type === 'cps') {
+                base += u.basePower * (state.upgrades[u.id] || 0);
+            }
+        });
+        const frenzyMult = frenzyTimer > 0 ? 7 : 1;
+        return base * getPrestigeMultiplier(state.prestige) * getGlobalUpgradeMult() * frenzyMult;
+    }
+
+    function triggerHaptic(ms = 12) {
+        if (navigator.vibrate) {
+            try { navigator.vibrate(ms); } catch (e) {}
+        }
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function performClick(x, y) {
+        comboEnergy = Math.min(100, comboEnergy + 8);
+        state.totalClicks = (state.totalClicks || 0) + 1;
+        
+        let gain = getClickPower();
+        const critChance = (state.upgrades['u8'] || 0) * 1;
+        let isCrit = false;
+
+        if (Math.random() * 100 < critChance) {
+            gain *= 10;
+            isCrit = true;
+            triggerHaptic(30);
+            playTone(680, 'triangle', 0.12, 0.12);
+        } else {
+            triggerHaptic(8);
+            playTone(320 + comboEnergy * 2.5, 'sine', 0.05, 0.06);
+        }
+
+        state.money += gain;
+        spawnFloatingText(x, y, (isCrit ? "💥 КРИТ! +" : "+") + formatNumber(gain), isCrit ? "#ff4757" : "#00f2fe");
+        updateUI();
+    }
+
+    const mainBtn = document.getElementById('main-btn');
+
+    mainBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        activePointers.add(e.pointerId);
+        mainBtn.classList.add('pressed');
+        performClick(e.clientX, e.clientY);
+    });
+
+    const releasePointer = (e) => {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size === 0) {
+            mainBtn.classList.remove('pressed');
+        }
+    };
+
+    mainBtn.addEventListener('pointerup', releasePointer);
+    mainBtn.addEventListener('pointercancel', releasePointer);
+    mainBtn.addEventListener('pointerleave', releasePointer);
+
+    window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !e.repeat && document.activeElement.tagName !== 'TEXTAREA') {
+            e.preventDefault();
+            const rect = mainBtn.getBoundingClientRect();
+            mainBtn.classList.add('pressed');
+            performClick(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        }
+    });
+
+    window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space') {
+            mainBtn.classList.remove('pressed');
+        }
+    });
+
+    function spawnFloatingText(x, y, text, color) {
+        const el = document.createElement('div');
+        el.className = 'floating-text';
+        el.textContent = text;
+        el.style.color = color;
+        const offsetX = (Math.random() - 0.5) * 44;
+        const safeX = Math.max(15, Math.min(window.innerWidth - 110, x + offsetX));
+        const safeY = Math.max(50, y - 24);
+        el.style.left = safeX + 'px';
+        el.style.top = safeY + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 850);
+    }
+
+    function switchMobileTab(tab) {
+        const clickZone = document.getElementById('click-zone');
+        const shopZone = document.getElementById('shop-zone');
+        const tabClick = document.getElementById('tab-click');
+        const tabShop = document.getElementById('tab-shop');
+
+        if (tab === 'click') {
+            clickZone.classList.add('mobile-active');
+            shopZone.classList.remove('mobile-active');
+            tabClick.classList.add('active');
+            tabShop.classList.remove('active');
+        } else {
+            shopZone.classList.add('mobile-active');
+            clickZone.classList.remove('mobile-active');
+            tabShop.classList.add('active');
+            tabClick.classList.remove('active');
+        }
+    }
+
+    function buyUpgrade(id) {
+        const upg = UPGRADES_DATA.find(u => u.id === id);
+        const cost = getUpgradeCost(upg, buyAmount);
+        if (state.money >= cost) {
+            state.money -= cost;
+            state.upgrades[id] += buyAmount;
+            triggerHaptic(15);
+            playTone(520, 'triangle', 0.08, 0.08);
+            renderShop();
+            updateUI();
+        }
+    }
+
+    function setBuyAmount(amt, btn) {
+        buyAmount = amt;
+        document.querySelectorAll('.buy-multipliers button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderShop();
+    }
+
+    function doPrestige() {
+        if (state.prestige >= 1000) return;
+        const req = getPrestigeRequirement(state.prestige);
+        if (state.money < req) return;
+
+        state.prestige += 1;
+        state.money = 0;
+        comboEnergy = 0;
+        frenzyTimer = 0;
+        UPGRADES_DATA.forEach(u => state.upgrades[u.id] = 0);
+
+        triggerHaptic(50);
+        playTone(780, 'sawtooth', 0.25, 0.12);
+        saveGame();
+        renderShop();
+        updateUI();
+        showToast(`🌟 Получен Престиж #${state.prestige}!`);
+    }
+
+    function spawnGoldenOrb() {
+        const zone = document.getElementById('click-zone');
+        if (zone.offsetParent === null) return;
+
+        const orb = document.createElement('div');
+        orb.className = 'golden-orb';
+        orb.textContent = '⚡';
+        
+        const maxX = Math.max(40, zone.clientWidth - 80);
+        const maxY = Math.max(40, zone.clientHeight - 80);
+        orb.style.left = Math.max(16, Math.random() * maxX) + 'px';
+        orb.style.top = Math.max(16, Math.random() * maxY) + 'px';
+
+        orb.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            frenzyTimer = 15;
+            mainBtn.classList.add('frenzy-active');
+            triggerHaptic(40);
+            playTone(880, 'triangle', 0.2, 0.12);
+            spawnFloatingText(e.clientX, e.clientY, "🔥 БЕЗУМИЕ x7 (15с)!", "#ffd700");
+            orb.remove();
+        });
+
+        zone.appendChild(orb);
+        setTimeout(() => { if (orb.parentNode) orb.remove(); }, 8000);
+    }
+
+    function renderShop() {
+        const container = document.getElementById('upgrades-container');
+        container.innerHTML = '';
+
+        UPGRADES_DATA.forEach(upg => {
+            const cost = getUpgradeCost(upg, buyAmount);
+            const lvl = state.upgrades[upg.id] || 0;
+            const canAfford = state.money >= cost;
+
+            const card = document.createElement('div');
+            card.className = `upgrade-card ${canAfford ? '' : 'disabled'}`;
+            card.id = `card-${upg.id}`;
+            card.onclick = () => buyUpgrade(upg.id);
+
+            card.innerHTML = `
+                <div class="upg-info">
+                    <h4>${upg.name} <span class="upg-lvl">Ур. ${lvl}</span></h4>
+                    <p class="upg-desc">${upg.desc}</p>
+                </div>
+                <div class="upg-cost">
+                    ${formatNumber(cost)}
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function updateUI() {
+        document.getElementById('ui-money').textContent = formatNumber(state.money);
+        const cpc = getClickPower();
+        const cps = getCPS();
+        document.getElementById('ui-cpc').textContent = formatNumber(cpc);
+        document.getElementById('ui-cps').textContent = formatNumber(cps);
+        document.getElementById('btn-subtext').textContent = "+" + formatNumber(cpc);
+
+        document.getElementById('ui-prestige').textContent = state.prestige;
+        document.getElementById('ui-mult').textContent = "x" + formatNumber(getPrestigeMultiplier(state.prestige));
+
+        const pBtn = document.getElementById('prestige-btn');
+        if (state.prestige >= 1000) {
+            document.getElementById('ui-next-prestige').textContent = "MAX";
+            document.getElementById('ui-prestige-req').textContent = "ДОСТИГНУТ ПРЕДЕЛ";
+            document.getElementById('prestige-progress').style.width = "100%";
+            pBtn.textContent = "МАКСИМАЛЬНЫЙ ПРЕСТИЖ (1000)";
+            pBtn.classList.remove('ready');
+        } else {
+            const req = getPrestigeRequirement(state.prestige);
+            document.getElementById('ui-next-prestige').textContent = state.prestige + 1;
+            document.getElementById('ui-prestige-req').textContent = formatNumber(req);
+            document.getElementById('ui-next-mult').textContent = "x" + formatNumber(getPrestigeMultiplier(state.prestige + 1));
+
+            const pct = Math.min(100, (state.money / req) * 100);
+            document.getElementById('prestige-progress').style.width = pct + "%";
+
+            if (state.money >= req) {
+                pBtn.classList.add('ready');
+                pBtn.textContent = `ПЕРЕРОДИТЬСЯ (ПРЕСТИЖ #${state.prestige + 1})`;
+            } else {
+                pBtn.classList.remove('ready');
+                pBtn.textContent = `Накопите ${formatNumber(req)} для престижа`;
+            }
+        }
+
+        const comboMult = (1 + (comboEnergy / 100) * 2).toFixed(1);
+        document.getElementById('ui-combo').textContent = "x" + comboMult;
+        document.getElementById('combo-bar').style.width = comboEnergy + "%";
+
+        let availableCount = 0;
+        UPGRADES_DATA.forEach(upg => {
+            const card = document.getElementById(`card-${upg.id}`);
+            const cost = getUpgradeCost(upg, buyAmount);
+            const canAfford = state.money >= cost;
+            if (canAfford) availableCount++;
+            if (card) {
+                if (canAfford) card.classList.remove('disabled');
+                else card.classList.add('disabled');
+            }
+        });
+
+        const badge = document.getElementById('shop-badge');
+        if (availableCount > 0) {
+            badge.textContent = availableCount;
+            badge.classList.add('visible');
+        } else {
+            badge.classList.remove('visible');
+        }
+    }
+
+    function openSettingsModal() {
+        document.getElementById('stat-total-clicks').textContent = formatNumber(state.totalClicks || 0);
+        document.getElementById('sound-toggle-btn').textContent = state.soundEnabled ? "🔊 Звуковые эффекты: ВКЛ" : "🔇 Звуковые эффекты: ВЫКЛ";
+        document.getElementById('settings-modal').style.display = 'flex';
+    }
+
+    function closeSettingsModal() {
+        document.getElementById('settings-modal').style.display = 'none';
+    }
+
+    function toggleSound() {
+        state.soundEnabled = !state.soundEnabled;
+        document.getElementById('sound-toggle-btn').textContent = state.soundEnabled ? "🔊 Звуковые эффекты: ВКЛ" : "🔇 Звуковые эффекты: ВЫКЛ";
+        saveGame();
+    }
+
+    function exportSave() {
+        saveGame();
+        const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+        const box = document.getElementById('save-code-box');
+        box.value = code;
+        box.select();
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(code).catch(() => {});
+        }
+        showToast("Код сохранения скопирован!");
+    }
+
+    function importSave() {
+        const code = document.getElementById('save-code-box').value.trim();
+        if (!code) return showToast("Вставьте код сохранения!");
+        try {
+            const json = decodeURIComponent(escape(atob(code)));
+            const parsed = JSON.parse(json);
+            if (typeof parsed.money === 'number' && typeof parsed.prestige === 'number') {
+                state = { ...state, ...parsed, lastSaveTime: Date.now() };
+                saveGame();
+                renderShop();
+                updateUI();
+                closeSettingsModal();
+                showToast("✅ Прогресс успешно загружен!");
+            } else {
+                showToast("❌ Неверный формат кода");
+            }
+        } catch (e) {
+            showToast("❌ Ошибка чтения кода");
+        }
+    }
+
+    function shareGame() {
+        const shareData = {
+            title: 'Neon Infinity Clicker',
+            text: `Я уже на ${state.prestige} престиже в Neon Infinity Clicker! Попробуй обогнать меня!`,
+            url: window.location.href
+        };
+        if (navigator.share && window.location.protocol.startsWith('http')) {
+            navigator.share(shareData).catch(() => {});
+        } else if (navigator.clipboard) {
+            navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`).catch(() => {});
+            showToast("Ссылка и результат скопированы!");
+        }
+    }
+
+    function saveGame() {
+        state.lastSaveTime = Date.now();
+        localStorage.setItem('neonInfinityClickerSave', JSON.stringify(state));
+    }
+
+    function loadGame() {
+        const saved = localStorage.getItem('neonInfinityClickerSave');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                state = { ...state, ...parsed };
+
+                const now = Date.now();
+                const diffSeconds = Math.floor((now - state.lastSaveTime) / 1000);
+                const cps = getCPS();
+
+                if (diffSeconds > 5 && cps > 0) {
+                    const offlineIncome = cps * diffSeconds * 0.4;
+                    state.money += offlineIncome;
+
+                    document.getElementById('offline-time').textContent = formatTime(diffSeconds);
+                    document.getElementById('offline-earned').textContent = formatNumber(offlineIncome);
+                    document.getElementById('offline-modal').style.display = 'flex';
+                }
+            } catch (e) {
+                console.error("Ошибка загрузки сохранения", e);
+            }
+        }
+    }
+
+    function formatTime(sec) {
+        if (sec < 60) return `${sec} сек.`;
+        if (sec < 3600) return `${Math.floor(sec / 60)} мин. ${sec % 60} сек.`;
+        const hrs = Math.floor(sec / 3600);
+        const mins = Math.floor((sec % 3600) / 60);
+        return `${hrs} ч. ${mins} мин.`;
+    }
+
+    function closeOfflineModal() {
+        document.getElementById('offline-modal').style.display = 'none';
+    }
+
+    function resetFullSave() {
+        if (confirm("Точно удалить весь прогресс и начать с нуля?")) {
+            localStorage.removeItem('neonInfinityClickerSave');
+            location.reload();
+        }
+    }
+
+    setInterval(() => {
+        const cps = getCPS();
+        if (cps > 0) {
+            state.money += cps / 10;
+        }
+
+        if (comboEnergy > 0) {
+            comboEnergy = Math.max(0, comboEnergy - 1.5);
+        }
+
+        if (frenzyTimer > 0) {
+            frenzyTimer -= 0.1;
+            if (frenzyTimer <= 0) {
+                frenzyTimer = 0;
+                mainBtn.classList.remove('frenzy-active');
+            }
+        }
+
+        updateUI();
+    }, 100);
+
+    setInterval(saveGame, 5000);
+    window.addEventListener('beforeunload', saveGame);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') saveGame();
+    });
+
+    setInterval(() => {
+        if (Math.random() < 0.75) spawnGoldenOrb();
+    }, 45000);
+
+    loadGame();
+    renderShop();
+    updateUI();
+</script>
+
+</body>
+</html>
